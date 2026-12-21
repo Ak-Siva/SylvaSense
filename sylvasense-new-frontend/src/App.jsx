@@ -4,15 +4,7 @@ import React, {
 } from "react";
 
 import {
-  Database,
-  Gauge,
-  Layers3,
-  LineChart,
-  Menu,
   RefreshCw,
-  Satellite,
-  ScanSearch,
-  Settings,
   TreePine,
   LoaderCircle,
   CheckCircle2,
@@ -25,49 +17,9 @@ import SatellitePage from "./pages/Satellite";
 import ChangeDetection from "./pages/ChangeDetection";
 import Forecast from "./pages/Forecast";
 
-import StatusDot from "./components/StatusDot";
-
 import {
   api,
-  getApiBase,
 } from "./services/api";
-
-import {
-  extractStatusItems,
-} from "./utils/normalize";
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-const navItems = [
-  {
-    id: "dashboard",
-    label: "Dashboard",
-    icon: Gauge,
-  },
-  {
-    id: "image",
-    label: "Image Analysis",
-    icon: ScanSearch,
-  },
-  {
-    id: "satellite",
-    label: "Satellite Intelligence",
-    icon: Satellite,
-  },
-  {
-    id: "change",
-    label: "Change Detection",
-    icon: Layers3,
-  },
-  {
-    id: "forecast",
-    label: "AGB Forecast",
-    icon: LineChart,
-  },
-];
 
 
 /* =========================================================
@@ -150,18 +102,6 @@ export default function App() {
     setPage,
   ] = useState(
     "dashboard"
-  );
-
-
-  /* =======================================================
-     MOBILE MENU
-  ======================================================= */
-
-  const [
-    mobileOpen,
-    setMobileOpen,
-  ] = useState(
-    false
   );
 
 
@@ -435,12 +375,6 @@ export default function App() {
      STATUS
   ======================================================= */
 
-  const normalizedStatus =
-    extractStatusItems(
-      backendStatus
-    );
-
-
   /* =======================================================
      NAVIGATION
   ======================================================= */
@@ -451,10 +385,6 @@ export default function App() {
 
     setPage(
       nextPage
-    );
-
-    setMobileOpen(
-      false
     );
 
   }
@@ -1046,405 +976,87 @@ export default function App() {
   ======================================================= */
 
   return (
-
-    <div className="app-shell">
-
-
-      {/* =================================================
-          SIDEBAR
-      ================================================= */}
-
-      <aside
-        className={
-          `sidebar ${
-            mobileOpen
-              ? "open"
-              : ""
-          }`
-        }
-      >
-
-        <div className="brand">
-
-          <div className="brand-mark">
-
-            <TreePine
-              size={26}
-            />
-
-          </div>
-
-
-          <div>
-
-            <strong>
-              SylvaSense
-            </strong>
-
-            <span>
-              FOREST INTELLIGENCE
-            </span>
-
-          </div>
-
-        </div>
-
-
-        <nav>
-
-          {navItems.map(
-            ({
-              id,
-              label,
-              icon: Icon,
-            }) => (
-
-              <button
-                key={id}
-
-                className={
-                  page === id
-                    ? "nav-item active"
-                    : "nav-item"
-                }
-
-                onClick={() =>
-                  navigate(
-                    id
-                  )
-                }
-              >
-
-                <Icon
-                  size={18}
-                />
-
-                <span>
-                  {label}
-                </span>
-
-              </button>
-
-            )
-          )}
-
-        </nav>
-
-
-        <div className="sidebar-status">
-
-          <div>
-
-            <StatusDot
-              status={
-                backendOnline
-              }
-            />
-
-            <span>
-              FastAPI
-            </span>
-
-            <strong>
-
-              {backendOnline
-                ? "ONLINE"
-                : "OFFLINE"}
-
-            </strong>
-
-          </div>
-
-
-          <small>
-            {getApiBase()}
-          </small>
-
-        </div>
-
-      </aside>
-
-
-      {/* =================================================
-          MOBILE OVERLAY
-      ================================================= */}
-
-      {mobileOpen && (
-
-        <button
-          className="mobile-overlay"
-
-          onClick={() =>
-            setMobileOpen(
-              false
-            )
-          }
-
-          aria-label="Close menu"
-        />
-
-      )}
-
-
-      {/* =================================================
-          MAIN CONTENT
-      ================================================= */}
-
-      <main className="content">
-
-
-        {/* =================================================
-            TOPBAR
-        ================================================= */}
-
-        <header className="topbar">
+    <div className="app-shell app-shell-no-sidebar">
+      <main className="content content-no-sidebar">
+        <header className="topbar topbar-centered">
+          {page !== "dashboard" ? (
+            <button
+              type="button"
+              className="back-dashboard-btn"
+              onClick={() => navigate("dashboard")}
+            >
+              <span aria-hidden="true">←</span> Dashboard
+            </button>
+          ) : <span className="topbar-spacer" />}
 
           <button
-            className="menu-btn"
-
-            onClick={() =>
-              setMobileOpen(
-                true
-              )
-            }
-
-            aria-label="Open menu"
+            type="button"
+            className="topbar-brand"
+            onClick={() => navigate("dashboard")}
+            aria-label="SylvaSense home"
           >
-
-            <Menu
-              size={21}
-            />
-
+            <span className="topbar-brand-mark"><TreePine size={21} /></span>
+            <span className="topbar-brand-name">SylvaSense</span>
           </button>
 
-
           <div className="topbar-right">
-
             {analysisRunning && (
-
-              <div
-                className="global-analysis-indicator"
-              >
-
-                <LoaderCircle
-                  size={17}
-                  className="spin"
-                />
-
-                <span>
-
-                  {analysisType
-                    ? `${analysisType}: `
-                    : ""}
-
-                  {analysisStatus ||
-                    "Analysis running..."}
-
-                </span>
-
+              <div className="global-analysis-indicator">
+                <LoaderCircle size={17} className="spin" />
+                <span>{analysisType ? `${analysisType}: ` : ""}{analysisStatus || "Analysis running..."}</span>
               </div>
-
             )}
-
-
             <div className="connection">
-
-              <StatusDot
-                status={
-                  backendOnline
-                }
-              />
-
-              <span>
-
-                {backendOnline
-                  ? "SYSTEM ONLINE"
-                  : "BACKEND OFFLINE"}
-
-              </span>
-
+              <span className={`connection-dot ${backendOnline ? "online" : "offline"}`} />
+              <span>{backendOnline ? "PLATFORM OPERATIONAL" : "SERVICES UNAVAILABLE"}</span>
             </div>
-
-
             <button
               className="icon-btn"
-
-              title="Refresh backend status"
-
-              onClick={
-                checkBackend
-              }
+              title="Refresh platform status"
+              onClick={checkBackend}
             >
-
-              <RefreshCw
-                size={18}
-              />
-
+              <RefreshCw size={17} />
             </button>
-
-
-            <button
-              className="icon-btn"
-
-              title="Settings"
-            >
-
-              <Settings
-                size={18}
-              />
-
-            </button>
-
           </div>
-
         </header>
 
-
-        {/* =================================================
-            GLOBAL ANALYSIS BAR
-        ================================================= */}
-
-        {(analysisRunning ||
-          analysisStatus ||
-          analysisError) && (
-
-          <div
-            className={
-              analysisError
-                ? "global-analysis-bar error"
-                : analysisRunning
-                ? "global-analysis-bar running"
-                : "global-analysis-bar complete"
-            }
-          >
-
+        {(analysisRunning || analysisStatus || analysisError) && (
+          <div className={
+            analysisError
+              ? "global-analysis-bar error"
+              : analysisRunning
+              ? "global-analysis-bar running"
+              : "global-analysis-bar complete"
+          }>
             {analysisError ? (
-
-              <AlertCircle
-                size={18}
-              />
-
+              <AlertCircle size={18} />
             ) : analysisRunning ? (
-
-              <LoaderCircle
-                size={18}
-                className="spin"
-              />
-
+              <LoaderCircle size={18} className="spin" />
             ) : (
-
-              <CheckCircle2
-                size={18}
-              />
-
+              <CheckCircle2 size={18} />
             )}
-
-
             <div>
-
-              <strong>
-
-                {analysisType ||
-                  "Analysis"}
-
-              </strong>
-
-
-              <span>
-
-                {analysisError ||
-                  analysisStatus ||
-                  "Ready"}
-
-              </span>
-
+              <strong>{analysisType || "Analysis"}</strong>
+              <span>{analysisError || analysisStatus || "Ready"}</span>
             </div>
-
-
             {!analysisRunning && (
-
               <button
                 type="button"
-
                 onClick={() => {
-
-                  setAnalysisStatus(
-                    ""
-                  );
-
-                  setAnalysisType(
-                    ""
-                  );
-
-                  setAnalysisError(
-                    ""
-                  );
-
+                  setAnalysisStatus("");
+                  setAnalysisType("");
+                  setAnalysisError("");
                 }}
-
                 aria-label="Close analysis status"
-              >
-
-                ×
-
-              </button>
-
+              >×</button>
             )}
-
           </div>
-
         )}
-
-
-        {/* =================================================
-            PAGE
-        ================================================= */}
 
         <div className="page">
-
           {renderPage()}
-
         </div>
-
-
-        {/* =================================================
-            FOOTER STATUS
-        ================================================= */}
-
-        {normalizedStatus.length >
-          0 && (
-
-          <div className="footer-status">
-
-            <Database
-              size={15}
-            />
-
-            <span>
-              Backend modules:
-            </span>
-
-            <span>
-
-              {normalizedStatus
-                .map(
-                  item =>
-                    `${item.name}: ${item.value}`
-                )
-                .join(
-                  " • "
-                )}
-
-            </span>
-
-          </div>
-
-        )}
-
       </main>
-
     </div>
-
   );
-
 }

@@ -2789,3 +2789,514 @@ select:focus {
     flex-direction: column;
   }
 }
+
+/* =========================================================
+   SYLVASENSE PRODUCT UI POLISH
+   ========================================================= */
+:root { --forest-glow: rgba(105, 230, 155, 0.14); --forest-border: rgba(105, 230, 155, 0.16); }
+.app-shell { background: radial-gradient(ellipse at 72% -12%, rgba(39, 105, 66, 0.12), transparent 38%), #050806; }
+.sidebar { background: linear-gradient(180deg, #09170f 0%, #07110b 58%, #050b08 100%); border-right: 1px solid rgba(105, 230, 155, 0.13); box-shadow: 12px 0 40px rgba(0,0,0,.16); }
+.brand { padding-bottom: 25px; border-bottom: 1px solid rgba(105,230,155,.1); }
+.brand-mark { box-shadow: 0 0 26px rgba(105,230,155,.13); }
+.nav-item { min-height: 45px; border: 1px solid transparent; border-radius: 10px; transition: background 180ms ease,border-color 180ms ease,transform 180ms ease; }
+.nav-item:hover { background: rgba(105,230,155,.07); border-color: rgba(105,230,155,.1); transform: translateX(2px); }
+.nav-item.active { background: linear-gradient(100deg,rgba(105,230,155,.16),rgba(105,230,155,.055)); border-color: rgba(105,230,155,.2); box-shadow: inset 3px 0 0 #69e69b,0 8px 22px rgba(0,0,0,.12); }
+.sidebar-status { border: 1px solid rgba(105,230,155,.14); border-radius: 12px; background: rgba(105,230,155,.045); padding: 13px; }
+.sidebar-status > div { gap: 9px; }
+.sidebar-status strong { color: #8cebb0; font-size: 9px; letter-spacing: .08em; }
+.topbar { min-height: 70px; background: rgba(5,11,8,.82); border-bottom: 1px solid rgba(105,230,155,.1); backdrop-filter: blur(16px); }
+.connection { padding: 8px 11px; border: 1px solid rgba(105,230,155,.13); border-radius: 999px; background: rgba(105,230,155,.045); color: #9cb6a4; font-size: 10px; letter-spacing: .07em; }
+.page { max-width: 1600px; margin: 0 auto; }
+.dashboard { gap: 23px; }
+.dashboard-card { border-color: rgba(105,230,155,.13); border-radius: 15px; background: linear-gradient(145deg,rgba(11,25,17,.96),rgba(7,16,11,.98)); box-shadow: 0 12px 34px rgba(0,0,0,.16); }
+.dashboard-overview { position: relative; overflow: hidden; border-color: rgba(105,230,155,.2); background: radial-gradient(circle at 92% 10%,rgba(105,230,155,.13),transparent 34%),linear-gradient(115deg,#0b1b12,#08120c 72%); }
+.dashboard-overview::after { content:""; position:absolute; right:-50px; bottom:-105px; width:250px; height:250px; border:1px solid rgba(105,230,155,.08); border-radius:50%; box-shadow:0 0 0 28px rgba(105,230,155,.025),0 0 0 58px rgba(105,230,155,.018); pointer-events:none; }
+.dashboard-action-card,.module-card { border-radius:14px; transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease; }
+.dashboard-action-card:hover,.module-card:hover { transform:translateY(-3px); border-color:rgba(105,230,155,.34); box-shadow:0 16px 36px rgba(0,0,0,.24); }
+.dashboard-action-icon,.module-card-icon,.dashboard-status-icon { box-shadow:inset 0 0 0 1px rgba(105,230,155,.08); }
+.status-badge { border-radius:999px; letter-spacing:.045em; }
+.pipeline-step,.dashboard-service { border-radius:12px; }
+.footer-status { display:flex; align-items:center; gap:8px; padding:13px 34px; background:rgba(7,17,11,.72); }
+@media(max-width:780px) { .topbar { min-height:62px; } .connection { display:none; } .footer-status { padding:11px 15px; white-space:normal; } }
+
+
+/* =========================================================
+   SYLVASENSE DASHBOARD HOME — CLEAN MODULE NAVIGATION
+   ========================================================= */
+.dashboard-home {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.dashboard-home .page-header {
+  margin-bottom: 0;
+}
+.dashboard-home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 285px);
+  gap: 24px;
+  align-items: center;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(105, 230, 155, .2);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(105,230,155,.12), transparent 34%),
+    linear-gradient(120deg, #0b1b12, #07110b 76%);
+  min-width: 0;
+}
+.dashboard-home-hero-copy { min-width: 0; }
+.dashboard-home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #80dda0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.dashboard-home-hero h2 {
+  margin: 14px 0 9px;
+  color: #e4f1e7;
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -.7px;
+}
+.dashboard-home-hero p {
+  max-width: 650px;
+  margin: 0;
+  color: #91a99a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.dashboard-home-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 11px 15px;
+  border: 1px solid rgba(105,230,155,.35);
+  border-radius: 9px;
+  background: #17472b;
+  color: #eafff0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease;
+}
+.dashboard-home-primary:hover { background: #1c5935; transform: translateY(-1px); }
+.dashboard-home-health {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 19px;
+  border: 1px solid rgba(105,230,155,.16);
+  border-radius: 13px;
+  background: rgba(3,10,7,.48);
+  min-width: 0;
+}
+.dashboard-home-health-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(105,230,155,.1);
+}
+.dashboard-home-health > span {
+  color: #7f9787;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+.dashboard-home-health strong { color: #dce8df; font-size: 16px; }
+.dashboard-home-health small { color: #829889; font-size: 11px; line-height: 1.55; }
+.dashboard-home-modules { min-width: 0; }
+.dashboard-home-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 14px;
+}
+.dashboard-home-section-heading h2 {
+  margin: 6px 0 4px;
+  color: #e4f1e7;
+  font-size: 19px;
+}
+.dashboard-home-section-heading p {
+  margin: 0;
+  color: #819789;
+  font-size: 12px;
+}
+.dashboard-home-module-count {
+  padding: 7px 10px;
+  border: 1px solid rgba(105,230,155,.14);
+  border-radius: 999px;
+  color: #8eaa98;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.dashboard-home-module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.dashboard-module-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+  min-height: 205px;
+  padding: 19px;
+  border: 1px solid rgba(105,230,155,.14);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(11,25,17,.96), rgba(7,16,11,.98));
+  color: #dce8df;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.dashboard-module-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(105,230,155,.42);
+  box-shadow: 0 14px 30px rgba(0,0,0,.22);
+}
+.dashboard-module-card:focus-visible {
+  outline: 2px solid #69e69b;
+  outline-offset: 3px;
+}
+.dashboard-module-card-top,
+.dashboard-module-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.dashboard-module-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border: 1px solid rgba(105,230,155,.15);
+  border-radius: 11px;
+  background: rgba(105,230,155,.08);
+  color: #78e5a1;
+}
+.dashboard-module-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #87998d;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.dashboard-module-status > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d5a85c;
+}
+.dashboard-module-status.available > span { background: #69e69b; }
+.dashboard-module-copy { min-width: 0; }
+.dashboard-module-copy h3 {
+  margin: 0 0 7px;
+  color: #e3eee6;
+  font-size: 16px;
+}
+.dashboard-module-copy p {
+  max-width: 560px;
+  margin: 0;
+  color: #879b8d;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.dashboard-module-bottom {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(105,230,155,.09);
+}
+.dashboard-module-bottom > span:first-child {
+  color: #647d6d;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.dashboard-module-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #80dda0;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dashboard-about {
+  display: grid;
+  grid-template-columns: minmax(190px, .8fr) minmax(0, 1.7fr) auto;
+  align-items: center;
+  gap: 22px;
+  margin-top: 3px;
+  padding: 20px 0 5px;
+  border-top: 1px solid rgba(105,230,155,.13);
+  min-width: 0;
+}
+.dashboard-about-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.dashboard-about-mark {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  border: 1px solid rgba(105,230,155,.18);
+  border-radius: 11px;
+  background: rgba(105,230,155,.08);
+  color: #79e3a0;
+}
+.dashboard-about-brand strong,
+.dashboard-about-brand span { display: block; }
+.dashboard-about-brand strong { color: #dce8df; font-size: 14px; }
+.dashboard-about-brand span {
+  margin-top: 4px;
+  color: #6f8978;
+  font-size: 7px;
+  letter-spacing: .1em;
+}
+.dashboard-about-copy { min-width: 0; }
+.dashboard-about-copy strong { color: #b8cdbd; font-size: 11px; }
+.dashboard-about-copy p {
+  margin: 5px 0 0;
+  color: #718779;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.dashboard-about-note {
+  color: #66806f;
+  font-size: 9px;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .dashboard-home-hero { grid-template-columns: minmax(0, 1fr) 230px; }
+  .dashboard-about { grid-template-columns: 1fr 2fr; }
+  .dashboard-about-note { grid-column: 2; }
+}
+@media (max-width: 700px) {
+  .dashboard-home { gap: 20px; }
+  .dashboard-home-hero { grid-template-columns: 1fr; }
+  .dashboard-home-health { display: grid; grid-template-columns: 40px 1fr; align-items: center; }
+  .dashboard-home-health-icon { grid-row: span 2; }
+  .dashboard-home-health > span, .dashboard-home-health strong, .dashboard-home-health small { grid-column: 2; }
+  .dashboard-home-module-grid { grid-template-columns: 1fr; }
+  .dashboard-module-card { min-height: 185px; }
+  .dashboard-home-section-heading { align-items: flex-start; flex-direction: column; }
+  .dashboard-about { grid-template-columns: 1fr; gap: 14px; }
+  .dashboard-about-note { grid-column: auto; }
+}
+/* =========================================================
+   SYLVASENSE — CENTERED BRAND / SIDEBAR-FREE APP SHELL
+   ========================================================= */
+.app-shell-no-sidebar { display: block; min-height: 100vh; }
+.content-no-sidebar { width: 100%; margin: 0; min-width: 0; }
+.topbar-centered {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) auto minmax(150px, 1fr);
+  align-items: center;
+  min-height: 70px;
+  height: auto;
+  padding: 10px clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid rgba(105,230,155,.13);
+  background: rgba(5, 10, 7, .94);
+  backdrop-filter: blur(16px);
+}
+.topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: #e7f2e9;
+  cursor: pointer;
+}
+.topbar-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(105,230,155,.25);
+  border-radius: 11px;
+  background: rgba(105,230,155,.09);
+  color: #78e5a1;
+}
+.topbar-brand-name { font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
+.topbar-spacer { min-width: 1px; }
+.back-dashboard-btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(105,230,155,.16);
+  border-radius: 9px;
+  background: #0a170f;
+  color: #b9cdbf;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.back-dashboard-btn:hover { border-color: rgba(105,230,155,.4); color: #e5f4e9; }
+.topbar-centered .topbar-right { justify-self: end; }
+.topbar-centered .connection { font-size: 9px; white-space: nowrap; }
+.connection-dot { width: 7px; height: 7px; border-radius: 50%; background: #bd8b48; }
+.connection-dot.online { background: #69e69b; box-shadow: 0 0 9px rgba(105,230,155,.45); }
+.connection-dot.offline { background: #bd8b48; }
+.content-no-sidebar .page { max-width: 1240px; min-height: calc(100vh - 70px); padding: clamp(24px, 4vw, 52px); }
+.dashboard-home { display: flex; flex-direction: column; gap: 38px; min-width: 0; }
+.dashboard-home-modules { min-width: 0; }
+.dashboard-home-section-heading { margin-bottom: 20px; }
+.dashboard-home-section-heading h1 { margin: 8px 0 5px; color: #e6f1e8; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.7px; }
+.dashboard-home-section-heading p { margin: 0; color: #91a497; font-size: 13px; line-height: 1.6; }
+.dashboard-home-module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.dashboard-module-card {
+  display: flex; flex-direction: column; align-items: stretch; gap: 19px;
+  min-width: 0; min-height: 218px; padding: 23px;
+  border: 1px solid rgba(105,230,155,.15); border-radius: 16px;
+  background: linear-gradient(145deg, #0c1b12 0%, #08120c 75%);
+  color: #dce8df; text-align: left; cursor: pointer; appearance: none;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.dashboard-module-card:hover {
+  transform: translateY(-4px); border-color: rgba(105,230,155,.5);
+  background: linear-gradient(145deg, #102519 0%, #09170f 75%);
+  box-shadow: 0 16px 34px rgba(0,0,0,.26), inset 0 1px rgba(255,255,255,.025);
+}
+.dashboard-module-card:focus-visible { outline: 2px solid #69e69b; outline-offset: 3px; }
+.dashboard-module-card-top, .dashboard-module-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.dashboard-module-icon {
+  display: grid; place-items: center; width: 48px; height: 48px; flex: 0 0 48px;
+  border: 1px solid rgba(105,230,155,.19); border-radius: 13px;
+  background: rgba(105,230,155,.09); color: #7be4a2;
+}
+.dashboard-module-status { display: inline-flex; align-items: center; gap: 7px; color: #899d8f; font-size: 9px; font-weight: 800; letter-spacing: .07em; white-space: nowrap; }
+.dashboard-module-status > span { width: 7px; height: 7px; border-radius: 50%; background: #bd8b48; }
+.dashboard-module-status.available > span { background: #69e69b; box-shadow: 0 0 8px rgba(105,230,155,.35); }
+.dashboard-module-copy h2 { margin: 0 0 9px; color: #e5f0e8; font-size: 18px; }
+.dashboard-module-copy p { max-width: 560px; margin: 0; color: #93a699; font-size: 12px; line-height: 1.75; }
+.dashboard-module-bottom { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(105,230,155,.1); }
+.dashboard-module-bottom > span:first-child { color: #708878; font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+.dashboard-module-open { display: inline-flex; align-items: center; gap: 8px; color: #82e1a2; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.dashboard-about {
+  display: grid; grid-template-columns: minmax(190px, .75fr) minmax(0, 2fr) auto;
+  align-items: center; gap: 24px; margin-top: auto; padding: 24px 0 8px;
+  border-top: 1px solid rgba(105,230,155,.15); min-width: 0;
+}
+.dashboard-about-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dashboard-about-mark {
+  display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px;
+  border: 1px solid rgba(105,230,155,.2); border-radius: 12px;
+  background: rgba(105,230,155,.08); color: #79e3a0;
+}
+.dashboard-about-brand strong { display: block; color: #e0ece3; font-size: 15px; }
+.dashboard-about-brand span { display: block; margin-top: 4px; color: #83998a; font-size: 8px; letter-spacing: .1em; }
+.dashboard-about-copy { min-width: 0; }
+.dashboard-about-copy strong { color: #d3e2d7; font-size: 13px; }
+.dashboard-about-copy p { margin: 7px 0 0; color: #a5b5aa; font-size: 13px; line-height: 1.75; }
+.dashboard-about-status { display: inline-flex; align-items: center; gap: 8px; color: #9aab9f; font-size: 11px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .topbar-centered { grid-template-columns: 1fr auto 1fr; padding: 9px 12px; }
+  .topbar-brand-name { font-size: 17px; }
+  .topbar-centered .connection { display: none; }
+  .content-no-sidebar .page { padding: 24px 18px; }
+  .dashboard-home-module-grid { grid-template-columns: 1fr; }
+  .dashboard-module-card { min-height: 190px; }
+  .dashboard-about { grid-template-columns: 1fr; gap: 15px; }
+}
+@media (max-width: 420px) {
+  .back-dashboard-btn { padding: 8px; font-size: 0; }
+  .back-dashboard-btn span { font-size: 16px; }
+  .dashboard-module-bottom { align-items: flex-start; flex-direction: column; }
+}
+
+
+/* SYLVASENSE BRAND AND ABOUT TYPOGRAPHY REFINEMENT */
+.topbar-brand { gap: 13px; }
+.topbar-brand-mark {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  box-shadow: 0 0 24px rgba(105,230,155,.16);
+}
+.topbar-brand-name {
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 750;
+  letter-spacing: -.9px;
+  color: #eff9f1;
+  text-shadow: 0 0 24px rgba(105,230,155,.18);
+}
+.dashboard-about {
+  grid-template-columns: minmax(180px, .65fr) minmax(0, 2.4fr);
+  align-items: start;
+  gap: 22px 30px;
+  padding-top: 30px;
+}
+.dashboard-about-copy strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #e5f2e8;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 500;
+  letter-spacing: -.35px;
+}
+.dashboard-about-copy p {
+  max-width: 900px;
+  margin: 0;
+  color: #b1c1b5;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.dashboard-about-status {
+  grid-column: 2;
+  padding-top: 2px;
+}
+@media (max-width: 760px) {
+  .topbar-brand-name { font-size: 23px; }
+  .topbar-brand-mark { width: 39px; height: 39px; }
+  .dashboard-about { grid-template-columns: 1fr; gap: 16px; }
+  .dashboard-about-status { grid-column: auto; }
+  .dashboard-about-copy p { font-size: 13.5px; line-height: 1.8; }
+}
+
+/* Match About heading to the Explore SylvaSense heading */
+.dashboard-about {
+  grid-template-columns: minmax(0, 1fr);
+}
+.dashboard-about-copy h1 {
+  margin: 0 0 12px;
+  color: #e6f1e8;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.7px;
+}
+.dashboard-about-status {
+  grid-column: 1;
+}
