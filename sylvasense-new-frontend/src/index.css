@@ -3284,3 +3284,19 @@ select:focus {
   .dashboard-about-status { grid-column: auto; }
   .dashboard-about-copy p { font-size: 13.5px; line-height: 1.8; }
 }
+
+/* Match About heading to the Explore SylvaSense heading */
+.dashboard-about {
+  grid-template-columns: minmax(0, 1fr);
+}
+.dashboard-about-copy h1 {
+  margin: 0 0 12px;
+  color: #e6f1e8;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.7px;
+}
+.dashboard-about-status {
+  grid-column: 1;
+}
