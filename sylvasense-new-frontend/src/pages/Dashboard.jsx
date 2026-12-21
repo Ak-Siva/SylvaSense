@@ -103,9 +103,15 @@ export default function Dashboard({ backendOnline, setPage }) {
         <div className="dashboard-about-copy">
           <strong>About SylvaSense</strong>
           <p>
-            SylvaSense is a forest-monitoring platform that uses satellite imagery and
-            geospatial analysis to help users understand tree cover, forest change and
-            aboveground biomass.
+            SylvaSense is designed to turn multi-source Earth observation data into
+            practical forest insights. It brings together optical satellite imagery
+            such as Sentinel-2 and Landsat, radar observations from Sentinel-1, and
+            LiDAR data where available to support tree and canopy detection,
+            crown mapping, and geospatial exports. The platform aims to estimate
+            aboveground biomass, support forest carbon assessment, compare forest
+            conditions over time, and highlight possible deforestation or forest
+            degradation. Its goal is to make forest structure, condition and change
+            easier to explore through a clear map-based workspace and analysis reports.
           </p>
         </div>
         <div className="dashboard-about-status">
