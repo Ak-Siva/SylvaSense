@@ -3235,3 +3235,52 @@ select:focus {
   .back-dashboard-btn span { font-size: 16px; }
   .dashboard-module-bottom { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* SYLVASENSE BRAND AND ABOUT TYPOGRAPHY REFINEMENT */
+.topbar-brand { gap: 13px; }
+.topbar-brand-mark {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  box-shadow: 0 0 24px rgba(105,230,155,.16);
+}
+.topbar-brand-name {
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 750;
+  letter-spacing: -.9px;
+  color: #eff9f1;
+  text-shadow: 0 0 24px rgba(105,230,155,.18);
+}
+.dashboard-about {
+  grid-template-columns: minmax(180px, .65fr) minmax(0, 2.4fr);
+  align-items: start;
+  gap: 22px 30px;
+  padding-top: 30px;
+}
+.dashboard-about-copy strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #e5f2e8;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 500;
+  letter-spacing: -.35px;
+}
+.dashboard-about-copy p {
+  max-width: 900px;
+  margin: 0;
+  color: #b1c1b5;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.dashboard-about-status {
+  grid-column: 2;
+  padding-top: 2px;
+}
+@media (max-width: 760px) {
+  .topbar-brand-name { font-size: 23px; }
+  .topbar-brand-mark { width: 39px; height: 39px; }
+  .dashboard-about { grid-template-columns: 1fr; gap: 16px; }
+  .dashboard-about-status { grid-column: auto; }
+  .dashboard-about-copy p { font-size: 13.5px; line-height: 1.8; }
+}
