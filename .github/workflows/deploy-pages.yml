@@ -36,6 +36,8 @@ jobs:
 
       - name: Build frontend
         working-directory: sylvasense-new-frontend
+        env:
+          VITE_AI_API_BASE_URL: ${{ vars.VITE_AI_API_BASE_URL }}
         run: npm run build
 
       - name: Publish to gh-pages branch
