@@ -1,0 +1,46 @@
+name: Deploy SylvaSense to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "sylvasense-new-frontend/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: sylvasense-new-frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: sylvasense-new-frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: sylvasense-new-frontend
+        run: npm run build
+
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: sylvasense-new-frontend/dist
