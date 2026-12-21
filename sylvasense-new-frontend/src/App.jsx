@@ -29,7 +29,6 @@ import StatusDot from "./components/StatusDot";
 
 import {
   api,
-  getApiBase,
 } from "./services/api";
 
 import {
@@ -1142,23 +1141,19 @@ export default function App() {
             />
 
             <span>
-              FastAPI
+              Platform services
             </span>
 
             <strong>
 
               {backendOnline
-                ? "ONLINE"
-                : "OFFLINE"}
+                ? "OPERATIONAL"
+                : "UNAVAILABLE"}
 
             </strong>
 
           </div>
 
-
-          <small>
-            {getApiBase()}
-          </small>
 
         </div>
 
@@ -1258,8 +1253,8 @@ export default function App() {
               <span>
 
                 {backendOnline
-                  ? "SYSTEM ONLINE"
-                  : "BACKEND OFFLINE"}
+                  ? "PLATFORM OPERATIONAL"
+                  : "SERVICES UNAVAILABLE"}
 
               </span>
 
@@ -1421,7 +1416,7 @@ export default function App() {
             />
 
             <span>
-              Backend modules:
+              Platform capabilities:
             </span>
 
             <span>
