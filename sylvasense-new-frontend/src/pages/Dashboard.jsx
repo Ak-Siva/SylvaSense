@@ -1,667 +1,167 @@
 import React from "react";
-
 import {
-  Activity,
   ArrowRight,
   BarChart3,
   BrainCircuit,
-  CheckCircle2,
-  Clock3,
   Layers3,
-  Map,
   ScanSearch,
   Satellite,
   TreePine,
   Upload,
 } from "lucide-react";
-
 import PageHeader from "../components/PageHeader";
 import StatusDot from "../components/StatusDot";
 
+const modules = [
+  {
+    id: "image",
+    title: "Image Analysis",
+    description: "Upload forest imagery to detect trees, segment canopy crowns and estimate aboveground biomass.",
+    detail: "TREE DETECTION · CANOPY · BIOMASS",
+    icon: ScanSearch,
+  },
+  {
+    id: "satellite",
+    title: "Satellite Intelligence",
+    description: "Explore Earth observation imagery and remote-sensing information from supported satellite sources.",
+    detail: "SENTINEL · SPECTRAL · SAR",
+    icon: Satellite,
+  },
+  {
+    id: "change",
+    title: "Change Detection",
+    description: "Compare forest observations across dates and inspect areas showing vegetation change.",
+    detail: "FOREST CHANGE · COMPARISON",
+    icon: Layers3,
+  },
+  {
+    id: "forecast",
+    title: "AGB Forecast",
+    description: "Explore aboveground biomass estimates and forecasting outputs for selected forest locations.",
+    detail: "BIOMASS · FORECASTING",
+    icon: BrainCircuit,
+  },
+];
 
-/* =========================================================
-   MODULE CARD
-========================================================= */
+function ModuleCard({ module, backendOnline, onClick }) {
+  const Icon = module.icon;
 
-function ModuleCard({
-  icon: Icon,
-  title,
-  description,
-  status,
-  statusText,
-  onClick,
-}) {
   return (
     <button
       type="button"
-      className="dashboard-card module-card"
+      className="dashboard-module-card"
       onClick={onClick}
+      aria-label={`Open ${module.title}`}
     >
-      <div className="module-card-icon">
-        <Icon size={22} />
+      <div className="dashboard-module-card-top">
+        <span className="dashboard-module-icon">
+          <Icon size={22} />
+        </span>
+        <span className={`dashboard-module-status ${backendOnline ? "available" : "offline"}`}>
+          <span />
+          {backendOnline ? "SERVICE AVAILABLE" : "SERVICE OFFLINE"}
+        </span>
       </div>
 
-      <div className="module-card-content">
-        <div className="module-card-header">
-          <h3>{title}</h3>
+      <div className="dashboard-module-copy">
+        <h3>{module.title}</h3>
+        <p>{module.description}</p>
+      </div>
 
-          <span
-            className={`status-badge ${
-              status ? "online" : "offline"
-            }`}
-          >
-            <span className="status-badge-dot" />
-            {statusText}
-          </span>
-        </div>
-
-        <p>{description}</p>
-
-        <div className="module-card-action">
-          <span>Open module</span>
-          <ArrowRight size={16} />
-        </div>
+      <div className="dashboard-module-bottom">
+        <span>{module.detail}</span>
+        <span className="dashboard-module-open">
+          Open module <ArrowRight size={16} />
+        </span>
       </div>
     </button>
   );
 }
 
-/* =========================================================
-   PIPELINE STEP
-========================================================= */
-
-function PipelineStep({
-  number,
-  icon: Icon,
-  title,
-  description,
-  completed,
-  active,
-}) {
-  return (
-    <div
-      className={`pipeline-step ${
-        completed ? "completed" : ""
-      } ${active ? "active" : ""}`}
-    >
-      <div className="pipeline-step-number">
-        {completed ? (
-          <CheckCircle2 size={18} />
-        ) : (
-          number
-        )}
-      </div>
-
-      <div className="pipeline-step-icon">
-        <Icon size={18} />
-      </div>
-
-      <div className="pipeline-step-content">
-        <strong>{title}</strong>
-        <span>{description}</span>
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   SERVICE STATUS
-========================================================= */
-
-function ServiceStatus({
-  status,
-  title,
-  description,
-}) {
-  return (
-    <div className="dashboard-service">
-      <StatusDot status={status} />
-
-      <div>
-        <strong>{title}</strong>
-        <span>{description}</span>
-      </div>
-
-      <b>
-        {status ? "AVAILABLE" : "UNAVAILABLE"}
-      </b>
-    </div>
-  );
-}
-
-/* =========================================================
-   DASHBOARD
-========================================================= */
-
-export default function Dashboard({
-  result,
-  backendOnline,
-  setPage,
-}) {
-  const hasAnalysis =
-    result !== null &&
-    result !== undefined;
-
-  const hasTreeDetection =
-    result?.modules?.tree_detection ||
-    result?.tree_count !== undefined ||
-    result?.treeCount !== undefined;
-
-  const hasCrownSegmentation =
-    result?.modules?.crown_segmentation ||
-    result?.crown_segmentation !== undefined;
-
-  const hasBiomass =
-    result?.modules?.biomass ||
-    result?.total_agb_tonnes !== undefined ||
-    result?.agb !== undefined;
-
-  /* =======================================================
-     PIPELINE STATUS
-  ======================================================= */
-
-  let pipelineStage = "Ready for analysis";
-
-  if (hasAnalysis) {
-    pipelineStage = "Analysis completed";
-  }
-
-  if (
-    hasAnalysis &&
-    hasTreeDetection &&
-    !hasCrownSegmentation
-  ) {
-    pipelineStage = "Tree detection completed";
-  }
-
-  if (
-    hasAnalysis &&
-    hasCrownSegmentation &&
-    !hasBiomass
-  ) {
-    pipelineStage = "Crown segmentation completed";
-  }
-
-  /* =======================================================
-     RENDER
-  ======================================================= */
+export default function Dashboard({ result, backendOnline, setPage }) {
+  const hasAnalysis = result !== null && result !== undefined;
 
   return (
-    <div className="dashboard">
-
-      {/* ===================================================
-          HEADER
-      =================================================== */}
-
+    <div className="dashboard dashboard-home">
       <PageHeader
         icon={BarChart3}
         title="Forest Intelligence Center"
-        description="Monitor your SylvaSense workflow and access forest intelligence modules from one place."
+        description="Your workspace for monitoring forests, analysing satellite imagery and understanding biomass."
       />
 
-      {/* ===================================================
-          SYSTEM OVERVIEW
-      =================================================== */}
-
-      <section className="dashboard-card dashboard-overview">
-
-        <div className="dashboard-overview-main">
-
-          <div className="dashboard-overview-icon">
-            <TreePine size={30} />
-          </div>
-
-          <div>
-            <div className="panel-kicker">
-              SYLVASENSE FOREST INTELLIGENCE
-            </div>
-
-            <h2>
-              {hasAnalysis
-                ? "Forest analysis is available"
-                : "Ready for forest analysis"}
-            </h2>
-
-            <p>
-              {hasAnalysis
-                ? "Your latest analysis is ready. Open the appropriate module to explore detailed results."
-                : "Start an image or satellite analysis to generate forest intelligence."}
-            </p>
-          </div>
-
-        </div>
-
-        <div className="dashboard-overview-status">
-
-          <div className="status-row">
-
-            <StatusDot status={backendOnline} />
-
-            <strong>
-              {backendOnline
-                ? "Platform operational"
-                : "Service unavailable"}
-            </strong>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* ===================================================
-          PRIMARY ACTIONS
-      =================================================== */}
-
-      <section className="dashboard-grid">
-
-        <button
-          type="button"
-          className="dashboard-card dashboard-action-card"
-          onClick={() => setPage("image")}
-        >
-
-          <div className="dashboard-action-icon">
-            <Upload size={23} />
-          </div>
-
-          <div className="dashboard-action-content">
-
-            <h3>
-              Image Analysis
-            </h3>
-
-            <p>
-              Upload forest imagery and run the AI
-              tree detection, crown segmentation
-              and biomass pipeline.
-            </p>
-
-            <span className="dashboard-action-link">
-              Start analysis
-              <ArrowRight size={17} />
-            </span>
-
-          </div>
-
-        </button>
-
-        <button
-          type="button"
-          className="dashboard-card dashboard-action-card"
-          onClick={() => setPage("satellite")}
-        >
-
-          <div className="dashboard-action-icon">
-            <Satellite size={23} />
-          </div>
-
-          <div className="dashboard-action-content">
-
-            <h3>
-              Satellite Intelligence
-            </h3>
-
-            <p>
-              Explore satellite-based forest information
-              including Sentinel imagery, spectral data,
-              SAR and GEDI observations.
-            </p>
-
-            <span className="dashboard-action-link">
-              Explore satellite data
-              <ArrowRight size={17} />
-            </span>
-
-          </div>
-
-        </button>
-
-      </section>
-
-      {/* ===================================================
-          INTELLIGENCE MODULES
-      =================================================== */}
-
-      <section className="dashboard-section">
-
-        <div className="dashboard-section-heading">
-
-          <div>
-
-            <div className="panel-kicker">
-              INTELLIGENCE MODULES
-            </div>
-
-            <h2>
-              Forest Intelligence
-            </h2>
-
-            <p>
-              Access each SylvaSense analysis module
-              without duplicating its detailed results here.
-            </p>
-
-          </div>
-
-        </div>
-
-        <div className="dashboard-grid">
-
-          <ModuleCard
-            icon={ScanSearch}
-            title="Image Analysis"
-            description="Run and inspect tree detection, crown segmentation and biomass analysis."
-            status={backendOnline}
-            statusText={
-              backendOnline
-                ? "AVAILABLE"
-                : "UNAVAILABLE"
-            }
-            onClick={() => setPage("image")}
-          />
-
-          <ModuleCard
-            icon={Satellite}
-            title="Satellite Intelligence"
-            description="Explore Sentinel-1, Sentinel-2, NDVI, SAR and GEDI information."
-            status={backendOnline}
-            statusText={
-              backendOnline
-                ? "AVAILABLE"
-                : "UNAVAILABLE"
-            }
-            onClick={() => setPage("satellite")}
-          />
-
-          <ModuleCard
-            icon={Layers3}
-            title="Change Detection"
-            description="Compare forest observations and identify changes in vegetation conditions."
-            status={backendOnline}
-            statusText={
-              backendOnline
-                ? "AVAILABLE"
-                : "UNAVAILABLE"
-            }
-            onClick={() => setPage("change")}
-          />
-
-          <ModuleCard
-            icon={BrainCircuit}
-            title="AGB Forecast"
-            description="Explore aboveground biomass forecasting generated by the SylvaSense pipeline."
-            status={backendOnline}
-            statusText={
-              backendOnline
-                ? "AVAILABLE"
-                : "UNAVAILABLE"
-            }
-            onClick={() => setPage("forecast")}
-          />
-
-        </div>
-
-      </section>
-
-      {/* ===================================================
-          AI PIPELINE
-      =================================================== */}
-
-      <section className="dashboard-card dashboard-workflow">
-
-        <div className="panel-head">
-
-          <div>
-
-            <div className="panel-kicker">
-              AI ANALYSIS WORKFLOW
-            </div>
-
-            <h3>
-              Forest Processing Pipeline
-            </h3>
-
-            <p>
-              High-level view of how SylvaSense
-              processes forest imagery.
-            </p>
-
-          </div>
-
-          <span
-            className={`badge ${
-              hasAnalysis ? "success" : ""
-            }`}
-          >
-            {pipelineStage}
+      <section className="dashboard-home-hero">
+        <div className="dashboard-home-hero-copy">
+          <span className="dashboard-home-eyebrow">
+            <TreePine size={14} /> SYLVASENSE FOREST INTELLIGENCE
           </span>
-
+          <h2>{hasAnalysis ? "Your forest analysis workspace" : "Understand forests through data."}</h2>
+          <p>
+            {hasAnalysis
+              ? "Your latest analysis is available. Choose a module below to continue exploring the results."
+              : "Start with an image or satellite dataset. SylvaSense brings forest observation and analysis tools together in one workspace."}
+          </p>
+          <button
+            type="button"
+            className="dashboard-home-primary"
+            onClick={() => setPage("image")}
+          >
+            <Upload size={17} /> Start image analysis <ArrowRight size={16} />
+          </button>
         </div>
 
-        <div className="pipeline">
-
-          <PipelineStep
-            number="1"
-            icon={Upload}
-            title="Input Imagery"
-            description="Forest imagery is provided for analysis."
-            completed={hasAnalysis}
-            active={!hasAnalysis}
-          />
-
-          <PipelineStep
-            number="2"
-            icon={ScanSearch}
-            title="Tree Detection"
-            description="AI identifies individual trees."
-            completed={hasTreeDetection}
-            active={
-              hasAnalysis &&
-              !hasTreeDetection
-            }
-          />
-
-          <PipelineStep
-            number="3"
-            icon={TreePine}
-            title="Crown Segmentation"
-            description="Tree crown boundaries are extracted."
-            completed={hasCrownSegmentation}
-            active={
-              hasTreeDetection &&
-              !hasCrownSegmentation
-            }
-          />
-
-          <PipelineStep
-            number="4"
-            icon={BarChart3}
-            title="Biomass Estimation"
-            description="Aboveground biomass is estimated."
-            completed={hasBiomass}
-            active={
-              hasCrownSegmentation &&
-              !hasBiomass
-            }
-          />
-
-          <PipelineStep
-            number="5"
-            icon={BrainCircuit}
-            title="Forest Intelligence"
-            description="Processed information becomes available in the modules."
-            completed={
-              hasAnalysis &&
-              hasBiomass
-            }
-            active={
-              hasBiomass &&
-              hasAnalysis
-            }
-          />
-
+        <div className="dashboard-home-health">
+          <div className="dashboard-home-health-icon">
+            <StatusDot status={backendOnline} />
+          </div>
+          <span>PLATFORM STATUS</span>
+          <strong>{backendOnline ? "Operational" : "Currently unavailable"}</strong>
+          <small>
+            {backendOnline
+              ? "Connected processing services are responding."
+              : "The interface is available; processing services could not be reached."}
+          </small>
         </div>
-
       </section>
 
-      {/* ===================================================
-          CURRENT STATE
-      =================================================== */}
-
-      <section className="dashboard-grid">
-
-        <div className="dashboard-card dashboard-status-card">
-
-          <div className="dashboard-status-icon">
-            <Activity size={22} />
-          </div>
-
-          <div className="dashboard-status-content">
-
-            <div className="panel-kicker">
-              LATEST ACTIVITY
-            </div>
-
-            <h3>
-              {hasAnalysis
-                ? "Analysis available"
-                : "No analysis yet"}
-            </h3>
-
-            <p>
-              {hasAnalysis
-                ? "Detailed analysis results are available inside the Image Analysis module."
-                : "Run an image analysis to generate forest intelligence."}
-            </p>
-
-            <button
-              type="button"
-              className="text-action"
-              onClick={() => setPage("image")}
-            >
-              {hasAnalysis
-                ? "View analysis"
-                : "Start analysis"}
-
-              <ArrowRight size={16} />
-            </button>
-
-          </div>
-
-        </div>
-
-        <div className="dashboard-card dashboard-status-card">
-
-          <div className="dashboard-status-icon">
-            <Map size={22} />
-          </div>
-
-          <div className="dashboard-status-content">
-
-            <div className="panel-kicker">
-              EARTH OBSERVATION
-            </div>
-
-            <h3>
-              Satellite services
-            </h3>
-
-            <p>
-              Open Satellite Intelligence for
-              location-based Earth observation data.
-            </p>
-
-            <button
-              type="button"
-              className="text-action"
-              onClick={() => setPage("satellite")}
-            >
-              Explore
-              <ArrowRight size={16} />
-            </button>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* ===================================================
-          PLATFORM STATUS
-      =================================================== */}
-
-      <section className="dashboard-card dashboard-services">
-
-        <div className="panel-head">
-
+      <section className="dashboard-home-modules">
+        <div className="dashboard-home-section-heading">
           <div>
-
-            <div className="panel-kicker">
-              PLATFORM STATUS
-            </div>
-
-            <h3>
-              Service Availability
-            </h3>
-
-            <p>
-              Current status of the services connected
-              to SylvaSense.
-            </p>
-
+            <span className="dashboard-home-eyebrow">WORKSPACE</span>
+            <h2>Explore modules</h2>
+            <p>Select a module to open its dedicated workspace.</p>
           </div>
-
+          <span className="dashboard-home-module-count">04 MODULES</span>
         </div>
 
-        <div className="dashboard-grid service-grid">
-
-          <ServiceStatus
-            status={backendOnline}
-            title="Core platform"
-            description="Processing services"
-          />
-
-          <ServiceStatus
-            status={backendOnline}
-            title="AI Analysis"
-            description="Tree and biomass pipeline"
-          />
-
-          <ServiceStatus
-            status={backendOnline}
-            title="Earth Engine"
-            description="Satellite processing"
-          />
-
-          <ServiceStatus
-            status={backendOnline}
-            title="Remote Sensing"
-            description="Sentinel and GEDI services"
-          />
-
+        <div className="dashboard-home-module-grid">
+          {modules.map((module) => (
+            <ModuleCard
+              key={module.id}
+              module={module}
+              backendOnline={backendOnline}
+              onClick={() => setPage(module.id)}
+            />
+          ))}
         </div>
-
       </section>
 
-      {/* ===================================================
-          NOTICE
-      =================================================== */}
-
-      <div className="notice">
-
-        <Clock3 size={18} />
-
-        <span>
-          The Dashboard provides a high-level overview
-          and navigation center. Detailed analysis,
-          satellite information, change detection and
-          forecasting results remain inside their
-          respective modules.
-        </span>
-
-      </div>
-
+      <footer className="dashboard-about">
+        <div className="dashboard-about-brand">
+          <span className="dashboard-about-mark"><TreePine size={20} /></span>
+          <div>
+            <strong>SylvaSense</strong>
+            <span>FOREST INTELLIGENCE PLATFORM</span>
+          </div>
+        </div>
+        <div className="dashboard-about-copy">
+          <strong>About SylvaSense</strong>
+          <p>
+            SylvaSense is a forest-monitoring platform designed to turn Earth observation data
+            into useful insights about tree cover, forest change and aboveground biomass.
+          </p>
+        </div>
+        <span className="dashboard-about-note">Observe · Analyse · Understand</span>
+      </footer>
     </div>
   );
 }
