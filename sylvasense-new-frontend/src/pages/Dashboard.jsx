@@ -18,7 +18,6 @@ import {
 import PageHeader from "../components/PageHeader";
 import StatusDot from "../components/StatusDot";
 
-import { getApiBase } from "../services/api";
 
 /* =========================================================
    MODULE CARD
@@ -124,7 +123,7 @@ function ServiceStatus({
       </div>
 
       <b>
-        {status ? "READY" : "OFFLINE"}
+        {status ? "AVAILABLE" : "UNAVAILABLE"}
       </b>
     </div>
   );
@@ -240,15 +239,11 @@ export default function Dashboard({
 
             <strong>
               {backendOnline
-                ? "System Online"
-                : "Backend Offline"}
+                ? "Platform operational"
+                : "Service unavailable"}
             </strong>
 
           </div>
-
-          <code>
-            {getApiBase()}
-          </code>
 
         </div>
 
@@ -360,8 +355,8 @@ export default function Dashboard({
             status={backendOnline}
             statusText={
               backendOnline
-                ? "READY"
-                : "OFFLINE"
+                ? "AVAILABLE"
+                : "UNAVAILABLE"
             }
             onClick={() => setPage("image")}
           />
@@ -373,8 +368,8 @@ export default function Dashboard({
             status={backendOnline}
             statusText={
               backendOnline
-                ? "CONNECTED"
-                : "OFFLINE"
+                ? "AVAILABLE"
+                : "UNAVAILABLE"
             }
             onClick={() => setPage("satellite")}
           />
@@ -386,8 +381,8 @@ export default function Dashboard({
             status={backendOnline}
             statusText={
               backendOnline
-                ? "READY"
-                : "OFFLINE"
+                ? "AVAILABLE"
+                : "UNAVAILABLE"
             }
             onClick={() => setPage("change")}
           />
@@ -399,8 +394,8 @@ export default function Dashboard({
             status={backendOnline}
             statusText={
               backendOnline
-                ? "READY"
-                : "OFFLINE"
+                ? "AVAILABLE"
+                : "UNAVAILABLE"
             }
             onClick={() => setPage("forecast")}
           />
@@ -623,8 +618,8 @@ export default function Dashboard({
 
           <ServiceStatus
             status={backendOnline}
-            title="FastAPI"
-            description="Core backend"
+            title="Core platform"
+            description="Processing services"
           />
 
           <ServiceStatus
