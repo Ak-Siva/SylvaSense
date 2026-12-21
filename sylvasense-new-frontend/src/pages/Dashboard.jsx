@@ -5,7 +5,6 @@ import {
   Layers3,
   ScanSearch,
   Satellite,
-  TreePine,
 } from "lucide-react";
 import StatusDot from "../components/StatusDot";
 
@@ -93,15 +92,8 @@ export default function Dashboard({ backendOnline, setPage }) {
       </section>
 
       <footer className="dashboard-about">
-        <div className="dashboard-about-brand">
-          <span className="dashboard-about-mark"><TreePine size={21} /></span>
-          <div>
-            <strong>SylvaSense</strong>
-            <span>FOREST INTELLIGENCE PLATFORM</span>
-          </div>
-        </div>
         <div className="dashboard-about-copy">
-          <strong>About SylvaSense</strong>
+          <h1>About SylvaSense</h1>
           <p>
             SylvaSense is designed to turn multi-source Earth observation data into
             practical forest insights. It brings together optical satellite imagery
