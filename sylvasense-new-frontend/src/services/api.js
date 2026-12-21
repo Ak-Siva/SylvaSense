@@ -5,8 +5,19 @@ const API_BASE = (
 
 const AI_API_BASE = (
   import.meta.env.VITE_AI_API_BASE_URL ||
-  "http://localhost:8002"
+  (import.meta.env.DEV ? "http://localhost:8002" : "")
 ).replace(/\/$/, "");
+
+function requireAiApiBase() {
+  if (!AI_API_BASE) {
+    throw new Error(
+      "Image Analysis is not configured for this deployment. " +
+      "Set the VITE_AI_API_BASE_URL GitHub Actions repository variable " +
+      "to the public URL of the SylvaSense AI backend, then redeploy."
+    );
+  }
+  return AI_API_BASE;
+}
 
 /**
  * ============================================================
@@ -15,6 +26,10 @@ const AI_API_BASE = (
  */
 
 async function request(path, options = {}, baseUrl = API_BASE) {
+  if (!baseUrl) {
+    throw new Error("The requested SylvaSense service URL is not configured.");
+  }
+
   let response;
 
   try {
@@ -224,7 +239,7 @@ async function pollImageAnalysis(
     try {
       progressResponse =
         await fetch(
-          `${AI_API_BASE}/api/image-analysis-progress/${jobId}`
+          `${requireAiApiBase()}/api/image-analysis-progress/${jobId}`
         );
     } catch (error) {
       throw new Error(
@@ -468,12 +483,13 @@ export const api = {
       file
     );
 
+    const aiApiBase = requireAiApiBase();
     let response;
 
     try {
       response =
         await fetch(
-          `${AI_API_BASE}/api/image-analyze`,
+          `${aiApiBase}/api/image-analyze`,
           {
             method: "POST",
             body: form,
@@ -481,8 +497,8 @@ export const api = {
         );
     } catch (error) {
       throw new Error(
-        `Cannot connect to SylvaSense AI backend at ${AI_API_BASE}. ` +
-          `Make sure the AI backend is running on port 8002.`
+        `Cannot connect to SylvaSense AI backend at ${aiApiBase}. ` +
+          `Check that the deployed AI service is running and accessible.`
       );
     }
 
